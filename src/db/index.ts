@@ -146,7 +146,9 @@ CREATE TABLE IF NOT EXISTS weather_forecasts (
 `;
 
 function databasePath(): string {
-  return path.resolve(process.env.DATABASE_PATH ?? path.join(process.cwd(), "data", "ai-fit.db"));
+  return path.resolve(
+    /* turbopackIgnore: true */ process.env.DATABASE_PATH ?? path.join(process.cwd(), "data", "ai-fit.db"),
+  );
 }
 
 export function getSqlite(): Database.Database {

@@ -88,7 +88,7 @@ export function seedExampleData(db: AppDb): void {
     .values([
       {
         id: "cal_conference",
-        date: addDays(monday, 4),
+        date: addDays(monday, 1),
         startTime: "09:00",
         endTime: "13:00",
         title: "Example: morning conference",
@@ -183,7 +183,7 @@ export function seedExampleData(db: AppDb): void {
     recentWeeklyLoads: weeklyLoads,
     recovery: { date: today, readinessScore: 58 },
     calendar: [
-      { date: addDays(monday, 4), title: "Example: morning conference", kind: "unavailable" },
+      { date: addDays(monday, 1), title: "Example: morning conference", kind: "unavailable" },
     ],
     forecast,
     today,
@@ -264,6 +264,27 @@ function buildActivities(today: string): NewActivity[] {
       windKph: 11,
       weatherSummary: "Crisp, dry, easy breathing",
       notes: "EXAMPLE. Same-ish distance as the heat slog, honest comparison.",
+    }),
+    sampleRun("act_easy_w3c", addDays(today, -20), {
+      name: "Easy miles",
+      distanceM: 8000,
+      durationSec: 44 * 60,
+      avgHr: 140,
+      maxHr: 150,
+      tempC: 18,
+      humidityPct: 47,
+      windKph: 8,
+      weatherSummary: "Mild",
+    }),
+    sampleRide("act_ride_w3b", addDays(today, -19), {
+      name: "Commute loop",
+      distanceM: 24000,
+      durationSec: 54 * 60,
+      avgHr: 126,
+      avgPowerW: 160,
+      tempC: 19,
+      humidityPct: 42,
+      windKph: 12,
     }),
     sampleRun("act_easy_w3", addDays(today, -18), {
       name: "Easy neighborhood loop",

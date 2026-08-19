@@ -17,12 +17,12 @@ export const dynamic = "force-dynamic";
 export default function DashboardPage() {
   const goal = getActiveGoal();
   const recovery = getMorningRecovery();
-  const activities = getRecentActivities(8);
+  const activities = getRecentActivities(12);
   const week = getWeekSessions();
   const loads = getWeeklyLoadSnapshot();
   const maxLoad = Math.max(1, ...loads.map((weekLoad) => weekLoad.load));
-  const hot = activities.find((activity) => activity.id === "act_hot_run");
-  const cool = activities.find((activity) => activity.id === "act_cool_run") ?? getActivity("act_cool_run");
+  const hot = getActivity("act_hot_run");
+  const cool = getActivity("act_cool_run");
   const today = localDate();
   const done = week.filter((session) => session.status === "done" && session.sessionType !== "rest").length;
   const planned = week.filter((session) => session.sessionType !== "rest").length;
