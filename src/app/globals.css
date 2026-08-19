@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #10140f;
+  --bg-elev: #181d16;
+  --bg-soft: #21281e;
+  --line: #2d3529;
+  --ink: #f0ebe1;
+  --muted: #9a9488;
+  --ember: #e07a3d;
+  --ember-dim: #b85c28;
+  --sage: #8faf7a;
+  --steel: #7a9bb0;
+  --danger: #d46a6a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-bg-soft: var(--bg-soft);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-ember: var(--ember);
+  --color-ember-dim: var(--ember-dim);
+  --color-sage: var(--sage);
+  --color-steel: var(--steel);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--ember) 40%, transparent);
+}
